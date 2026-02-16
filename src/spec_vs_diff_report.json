@@ -1,0 +1,89 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-16T13:57:40.610Z",
+  "summary": "Backend and frontend changes add a new GalleryImage model backed by `blob-storage` ExternalBlob and introduce admin UI controls to upload a local file or add an image by URL. Admin help text was updated. However, key REQ-12/REQ-13 acceptance criteria are not met in the diff: the backend upload method does not return a website-usable URL/path, no explicit HTTP serving interface is shown, content-type handling is missing, and existing gallery URL/path behavior appears broken for migrated/URL-only entries. Frontend upload UI lacks clear, user-visible error handling (and disabling behavior is not evidenced in the truncated diff).",
+  "missing_requirements": [
+    {
+      "id": "REQ-12",
+      "requirement": "Backend exposes a new admin-only method that accepts image bytes and a content type and returns a URL/path string usable as an <img src>.",
+      "reason": "`uploadGalleryImage` exists and is admin-gated, but it accepts `(id, metadata, file : Storage.ExternalBlob)` and returns `async ()` (no URL/path string). No content-type parameter is present.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "Backend exposes an HTTP interface to serve the uploaded image bytes at the returned URL/path; served images are publicly readable once uploaded.",
+      "reason": "The diff shows storage mixins are included, but no explicit `http_request`/HTTP handler or routing to serve gallery images at a returned path is shown in the provided backend diff. Also, no returned URL/path exists from the upload method.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "Uploaded images are persisted across canister upgrades (use migration only if needed).",
+      "reason": "A `backend/migration.mo` file was added, but the diff does not show `galleryImages` being stored in stable state or any stable variable/upgrade hooks for persisting uploaded blobs across upgrades. The evidence is insufficient to confirm persistence.",
+      "evidence": [
+        "backend/main.mo",
+        "backend/migration.mo"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "Existing gallery behavior remains supported (gallery items can still be plain URLs/paths saved in the gallery list).",
+      "reason": "Migration converts old `gallery : [Text]` entries into `GalleryImage` records with `file = null`. On the public gallery page, rendering uses `image.file?.getDirectURL()` and falls back to an empty string if `file` is null, which would not display migrated plain URL/path entries. There is no evidence of storing/serving a plain URL/path in the new model.",
+      "evidence": [
+        "backend/migration.mo",
+        "frontend/src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "After a successful upload, the gallery entry is automatically filled/updated with the returned URL/path from the backend and can be saved via the existing “Save Changes” flow.",
+      "reason": "Backend upload does not return a URL/path; the admin UI calls `uploadGalleryImage(...)` and then clears local fields. No evidence shows the UI receiving a returned URL/path and populating an existing gallery entry for later saving via an existing “Save Changes” flow.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/admin/GalleryManager.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "Show clear loading and error states during upload (disable controls while upload is in progress; display any backend error message).",
+      "reason": "The component tracks `uploadingIndex`/`uploadProgress`, but in the shown code errors are only `console.error(...)` with no UI error display. Because the file is truncated, there is also no clear evidence that controls are disabled during upload or that backend error messages are surfaced to the user.",
+      "evidence": [
+        "frontend/src/components/admin/GalleryManager.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Backend API and data model changed to store `GalleryImage` entries containing `Storage.ExternalBlob` plus metadata/id, and added a migration from old `[Text]` gallery to this new structure.",
+      "reason": "REQ-12 asks for storing uploaded image bytes and returning a website-accessible URL/path, while also keeping existing plain URL/path gallery behavior. The diff introduces a new `GalleryImage` record with `ExternalBlob` and migrates old text URLs into entries with `file = null` (no preserved URL/path), which is a larger model/API change than requested and risks breaking the existing URL/path list behavior.",
+      "evidence": [
+        "backend/main.mo",
+        "backend/migration.mo"
+      ]
+    },
+    {
+      "description": "Admin UI supports adding an image via `ExternalBlob.fromURL(newImageUrl)` (turning a URL into an uploadable/stored blob) rather than keeping a plain URL/path entry as-is.",
+      "reason": "REQ-13/REQ-12 require keeping the ability to manually paste a URL/path; they do not request fetching/rehydrating external URLs into stored blobs. The shown code uses `ExternalBlob.fromURL(...)` and uploads it to the backend.",
+      "evidence": [
+        "frontend/src/components/admin/GalleryManager.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/components/admin/AdminHelp.tsx",
+    "frontend/src/components/admin/GalleryManager.tsx",
+    "frontend/src/components/admin/contentTransforms.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/pages/GalleryPage.tsx",
+    "project_state.json"
+  ]
+}

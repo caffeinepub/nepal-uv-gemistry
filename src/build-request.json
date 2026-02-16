@@ -1,0 +1,78 @@
+{
+  "kind": "build_request",
+  "title": "Add an admin upload option to add pictures to the Gallery",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-12",
+      "text": "Add backend support for storing uploaded gallery images in the Motoko canister and returning a website-accessible image URL that can be used as an <img src> on the public Gallery page.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-9"
+        ],
+        "quotes": [
+          "Picture a to gallery option add my website please"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes a new admin-only method that accepts image bytes and a content type (e.g., image/png, image/jpeg) and returns a URL/path string that can be used by the frontend as an image src.",
+        "Uploaded images are persisted across canister upgrades (add conditional migration only if needed per the project migration policy).",
+        "Backend exposes an HTTP interface to serve the uploaded image bytes at the returned URL/path.",
+        "Only admins (Internet Identity role #admin) can upload images; the served images are publicly readable via HTTP once uploaded.",
+        "Existing gallery behavior remains supported (gallery items can still be plain URLs/paths saved in the gallery list)."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Update the Admin Dashboard Gallery management UI to include an “Upload Image” option so admins can add a picture to the gallery without manually pasting a URL/path.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-9"
+        ],
+        "quotes": [
+          "Picture a to gallery option add my website please"
+        ]
+      },
+      "acceptanceCriteria": [
+        "In the Gallery tab, admins can choose a local image file (via file picker) and upload it.",
+        "After a successful upload, the gallery entry is automatically filled/updated with the returned URL/path from the backend and can be saved via the existing “Save Changes” flow.",
+        "Show clear loading and error states during upload (disable controls while upload is in progress; display any backend error message).",
+        "Do not remove the existing ability to manually paste an image URL/path (keep the current input field behavior)."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Update the Admin Help text to explain both ways to add gallery images: (1) upload a local image using the new upload control, or (2) paste an existing website-accessible path/URL.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-9"
+        ],
+        "quotes": [
+          "Picture a to gallery option add my website please"
+        ]
+      },
+      "acceptanceCriteria": [
+        "AdminHelp includes concise English instructions for uploading a gallery image and for using a path like /assets/generated/....",
+        "Help text mentions that external URLs (https://...) are also acceptable if the admin prefers not to upload.",
+        "No changes are made to immutable frontend paths listed in SYSTEM_CONTEXT."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (all logic in backend/main.mo); add backend/migration.mo only if needed for state upgrades.",
+    "Do not edit frontend files under frontend/src/components/ui, frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, or frontend/src/main.tsx.",
+    "No external storage/services (no S3, no email sending, no third-party upload services)."
+  ],
+  "nonGoals": [
+    "Implementing real-time gallery updates (no WebSockets).",
+    "Adding image editing tools (crop/rotate/filters).",
+    "Changing the public Gallery page layout/design beyond what is necessary to support viewing the uploaded images."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "Build a professional, SEO-friendly website for the business \"Nepal UV Gemistry\" (UV and epoxy resin items), including branding, contact details, and a beautiful theme.",
+  "architectural_notes": [
+    "Business details to display: Name: Nepal UV Gemistry; Location: Pokhara, Nepal; Phone: 9745286374; Email: devildoreamon143@gmail.com",
+    "Need an admin interface or workflow for updating products and images after launch (content management)."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-professional-marketing-website-for-the-business-with-the-following-fixed-business-details-shown-on-the-site-business-name-nepal-uv-gemistry-location-pokhara-nepal-contact-phone-9745286374-business-email-devildoreamon143-gmail-com",
+      "title": "Create a professional marketing website for the business with the following fixed business details shown on the site: Business name: \"Nepal UV Gemistry\"; Location: \"Pokhara, Nepal\"; Contact phone: \"9745286374\"; Business email: \"devildoreamon143@gmail.com\".",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-clean-site-structure-suitable-for-a-small-business-selling-uv-and-epoxy-resin-items-with-these-pages-sections-at-minimum-home-hero-summary-products-items-catalog-style-listing-gallery-image-focused-about-contact",
+      "title": "Implement a clean site structure suitable for a small business selling UV and epoxy resin items, with these pages/sections at minimum: Home (hero + summary), Products/Items (catalog-style listing), Gallery (image-focused), About, Contact.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-coherent-beautiful-visual-theme-colors-typography-spacing-component-style-appropriate-for-handcrafted-uv-epoxy-resin-products-and-apply-it-consistently-across-all-pages-do-not-use-a-blue-purple-primary-palette",
+      "title": "Add a coherent, beautiful visual theme (colors, typography, spacing, component style) appropriate for handcrafted UV/epoxy resin products, and apply it consistently across all pages. Do not use a blue/purple primary palette.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-the-website-seo-friendly-by-adding-descriptive-page-titles-meta-descriptions-open-graph-tags-a-favicon-semantic-headings-one-h1-per-page-and-json-ld-structured-data-for-a-local-business-using-the-provided-business-details",
+      "title": "Make the website SEO-friendly by adding: descriptive page titles, meta descriptions, Open Graph tags, a favicon, semantic headings (one H1 per page), and JSON-LD structured data for a local business using the provided business details.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-contact-page-section-with-a-simple-contact-form-name-phone-email-message-submissions-must-be-stored-in-the-motoko-canister-and-viewable-in-an-admin-only-page-protected-by-internet-identity-no-external-email-sending",
+      "title": "Add a Contact page/section with a simple contact form (name, phone/email, message). Submissions must be stored in the Motoko canister and viewable in an admin-only page protected by Internet Identity (no external email sending).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-footer-with-the-business-name-and-the-exact-provided-contact-details-plus-quick-links-to-the-main-site-sections",
+      "title": "Add a footer with the business name and the exact provided contact details, plus quick links to the main site sections.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-generated-image-assets-to-the-frontend-as-static-files-under-frontend-public-assets-generated-and-use-them-in-the-ui-logo-in-header-hero-banner-image-on-home-a-small-set-of-gallery-images-on-gallery",
+      "title": "Add the generated image assets to the frontend as static files under frontend/public/assets/generated and use them in the UI (logo in header; hero/banner image on Home; a small set of gallery images on Gallery).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-extend-the-admin-dashboard-admin-to-include-an-admin-friendly-interface-to-add-edit-remove-products-and-to-update-gallery-images-including-their-alt-text-using-the-new-backend-apis",
+      "title": "Extend the Admin Dashboard (/admin) to include an admin-friendly interface to add/edit/remove products and to update gallery images (including their alt text) using the new backend APIs.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-hardcoded-product-and-gallery-content-on-the-public-products-and-gallery-pages-with-data-loaded-from-the-backend-while-keeping-the-existing-visual-design-and-seo-behavior",
+      "title": "Replace hardcoded product and gallery content on the public Products and Gallery pages with data loaded from the backend, while keeping the existing visual design and SEO behavior.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-short-help-section-within-the-admin-dashboard-explaining-how-to-update-products-and-pictures-including-how-to-reference-image-paths-used-by-the-website-e-g-assets-generated",
+      "title": "Add a short help section within the Admin Dashboard explaining how to update products and pictures, including how to reference image paths used by the website (e.g., /assets/generated/...).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-admin-dashboard-gallery-management-ui-to-include-an-upload-image-option-so-admins-can-add-a-picture-to-the-gallery-without-manually-pasting-a-url-path",
+      "title": "Update the Admin Dashboard Gallery management UI to include an “Upload Image” option so admins can add a picture to the gallery without manually pasting a URL/path.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-admin-help-text-to-explain-both-ways-to-add-gallery-images-1-upload-a-local-image-using-the-new-upload-control-or-2-paste-an-existing-website-accessible-path-url",
+      "title": "Update the Admin Help text to explain both ways to add gallery images: (1) upload a local image using the new upload control, or (2) paste an existing website-accessible path/URL.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a professional, SEO-friendly website for Nepal UV Gemistry (UV & epoxy resin items) with a beautiful theme, including business name, location (Pokhara, Nepal), contact number, and business email.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Provide an admin-friendly way to control/update website content, including products and pictures (e.g., add/edit/remove products and update gallery images).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add backend storage and APIs to manage the public product catalog and gallery image list so the site content can be updated without changing frontend code.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Add an admin option/workflow to upload/add pictures to the Gallery on the website (so the user can add gallery images).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Add backend support for storing uploaded gallery images in the Motoko canister and returning a website-accessible image URL that can be used as an <img src> on the public Gallery page.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Nepal UV Gemistry",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

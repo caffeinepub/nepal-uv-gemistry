@@ -1,0 +1,50 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Admin Gallery image upload UI (frontend)",
+  "requirements": [
+    {
+      "id": "REQ-13",
+      "summary": "Add an admin-side Gallery “Upload Image” control that uploads a local file, receives a URL/path, and populates the existing gallery URL/path field while preserving manual entry.",
+      "acceptanceCriteria": [
+        "In the Gallery tab, admins can choose a local image file (via file picker) and upload it.",
+        "After a successful upload, the gallery entry is automatically filled/updated with the returned URL/path from the backend and can be saved via the existing “Save Changes” flow.",
+        "Show clear loading and error states during upload (disable controls while upload is in progress; display any backend error message).",
+        "Do not remove the existing ability to manually paste an image URL/path (keep the current input field behavior)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add a dedicated React Query mutation hook for uploading a gallery image that calls the backend upload capability and returns the resulting URL/path string; ensure errors are surfaced as user-readable messages and invalidate any relevant gallery queries after successful upload."
+        },
+        {
+          "path": "frontend/src/components/admin/GalleryManager.tsx",
+          "operation": "modify",
+          "description": "Update the Gallery management UI to include an “Upload Image” option alongside the existing URL/path input per item (and/or for a newly added item). Use the blob-storage ExternalBlob capability to wrap the selected file bytes and support upload progress; wire loading/progress/error state into the UI (disable upload + save controls while uploading, show backend error messages) and on success automatically populate the corresponding URL/path field so it can be persisted via the existing “Save Changes” flow. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/backend.d.ts",
+          "operation": "create",
+          "description": "Create/augment frontend backend type declarations to include the admin gallery upload method signature that returns a URL/path string and the ExternalBlob type used for uploads, so the new upload hook and UI can be implemented with correct typing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Update Admin Help text to explain both uploading a local image and manually pasting a website-accessible URL/path for gallery images.",
+      "acceptanceCriteria": [
+        "AdminHelp includes concise English instructions for uploading a gallery image and for using a path like /assets/generated/....",
+        "Help text mentions that external URLs (https://...) are also acceptable if the admin prefers not to upload.",
+        "No changes are made to immutable frontend paths listed in SYSTEM_CONTEXT."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/admin/AdminHelp.tsx",
+          "operation": "modify",
+          "description": "Extend the Gallery Management help section to describe both supported workflows: (1) using the new “Upload Image” control to upload a local file and receive a URL/path, and (2) manually pasting a website-accessible path (e.g., /assets/generated/...) or an external https:// URL; keep guidance concise and do not change any immutable frontend paths."
+        }
+      ]
+    }
+  ]
+}

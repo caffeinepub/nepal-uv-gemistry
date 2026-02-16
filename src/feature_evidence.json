@@ -1,0 +1,46 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-the-admin-dashboard-gallery-management-ui-to-include-an-upload-image-option-so-admins-can-add-a-picture-to-the-gallery-without-manually-pasting-a-url-path",
+      "featureTitle": "Update the Admin Dashboard Gallery management UI to include an “Upload Image” option so admins can add a picture to the gallery without manually pasting a URL/path.",
+      "files": [
+        "frontend/src/components/admin/GalleryManager.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "blob-storage@4.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-admin-help-text-to-explain-both-ways-to-add-gallery-images-1-upload-a-local-image-using-the-new-upload-control-or-2-paste-an-existing-website-accessible-path-url",
+      "featureTitle": "Update the Admin Help text to explain both ways to add gallery images: (1) upload a local image using the new upload control, or (2) paste an existing website-accessible path/URL.",
+      "files": [
+        "frontend/src/components/admin/AdminHelp.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "blob-storage@4.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
